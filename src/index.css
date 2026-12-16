@@ -2,69 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @layer base {
   :root {
-    /* Dark DevOps Theme */
-    --background: 222 47% 6%;
-    --foreground: 210 40% 98%;
+    /* Blueprint Control Plane Palette */
+    --bg: #0b0f14;
+    --bg-2: #111821;
+    --fg: #eef2f6;
+    --fg-2: #b9c3cf;
+    --muted: #8a99ad;
+    --line: rgba(238, 242, 246, 0.12);
+    --accent: #f59e0b;
+    --accent-2: #38bdf8;
 
-    --card: 222 47% 9%;
-    --card-foreground: 210 40% 98%;
+    --display: 'Space Grotesk', system-ui, sans-serif;
+    --text: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    --popover: 222 47% 9%;
-    --popover-foreground: 210 40% 98%;
+    --gutter: clamp(1rem, 3vw, 2.5rem);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-    --primary: 172 66% 50%;
-    --primary-foreground: 222 47% 6%;
+    --page-bg: var(--bg);
+    --page-fg: var(--fg);
+    --page-muted: var(--muted);
+    --page-line: var(--line);
+    --page-accent: var(--accent);
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    /* Shadcn / Tailwind semantic tokens aligned to Blueprint theme */
+    --background: 214 29% 6%;
+    --foreground: 210 33% 95%;
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --card: 214 32% 10%;
+    --card-foreground: 210 33% 95%;
 
-    --accent: 172 66% 50%;
-    --accent-foreground: 222 47% 6%;
+    --popover: 214 32% 10%;
+    --popover-foreground: 210 33% 95%;
+
+    --primary: 38 92% 50%;
+    --primary-foreground: 214 29% 6%;
+
+    --secondary: 215 24% 15%;
+    --secondary-foreground: 210 33% 95%;
+
+    --muted: 215 24% 15%;
+    --muted-foreground: 214 18% 66%;
+
+    --accent-hsl: 199 89% 60%;
+    --accent-foreground: 214 29% 6%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 210 33% 95%;
 
-    --border: 217 33% 20%;
-    --input: 217 33% 17%;
-    --ring: 172 66% 50%;
+    --border: 215 22% 18%;
+    --input: 215 24% 15%;
+    --ring: 38 92% 50%;
 
-    --radius: 0.75rem;
-
-    /* Custom DevOps colors */
-    --navy: 222 47% 6%;
-    --navy-light: 222 47% 11%;
-    --cyan: 172 66% 50%;
-    --cyan-glow: 172 100% 70%;
-    --slate: 215 20% 65%;
-
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(172 66% 50%), hsl(199 89% 48%));
-    --gradient-hero: linear-gradient(180deg, hsl(222 47% 6%) 0%, hsl(222 47% 11%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(222 47% 11%), hsl(222 47% 8%));
-
-    /* Shadows */
-    --shadow-glow: 0 0 40px hsl(172 66% 50% / 0.15);
-    --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.3);
-
-    --sidebar-background: 222 47% 6%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 172 66% 50%;
-    --sidebar-primary-foreground: 222 47% 6%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 20%;
-    --sidebar-ring: 172 66% 50%;
+    --radius: 0.5rem;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
@@ -73,120 +67,110 @@
     scroll-behavior: smooth;
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', sans-serif;
+    background-color: var(--page-bg);
+    color: var(--page-fg);
+    font-family: var(--text);
+    @apply antialiased overflow-x-hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--display);
+    letter-spacing: -0.025em;
   }
 
-  code, pre {
-    font-family: 'JetBrains Mono', monospace;
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--mono);
+  }
+
+  ::selection {
+    background-color: var(--page-accent);
+    color: var(--page-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--page-accent);
+    outline-offset: 2px;
   }
 }
 
 @layer components {
-  .section-heading {
-    @apply text-3xl md:text-4xl font-bold text-foreground mb-4;
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(238, 242, 246, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(238, 242, 246, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
   }
 
-  .section-subheading {
-    @apply text-muted-foreground text-lg max-w-2xl;
+  .blueprint-panel {
+    background-color: rgba(17, 24, 33, 0.85);
+    border: 1px solid var(--page-line);
+    border-radius: 0.5rem;
   }
 
-  .glass-card {
-    @apply bg-card/50 backdrop-blur-xl border border-border/50 rounded-xl;
-    box-shadow: var(--shadow-card);
+  .section-rule {
+    border-top: 1px solid var(--page-line);
   }
 
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: var(--gradient-primary);
+  .section-kicker {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--page-accent);
   }
 
-  .glow-effect {
-    box-shadow: var(--shadow-glow);
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 
-  .skill-badge {
-    @apply px-4 py-2 rounded-lg bg-secondary text-foreground text-sm font-medium 
-           border border-border/50 hover:border-primary/50 hover:bg-secondary/80 
-           transition-all duration-300;
+  /* Word-mask reveal helper */
+  .w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
   }
 
-  .nav-link {
-    @apply text-muted-foreground hover:text-primary transition-colors duration-300 
-           relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 
-           after:bg-primary after:transition-all after:duration-300 hover:after:w-full;
+  .w > span {
+    display: inline-block;
   }
 
-  .nav-link-active {
-    @apply text-primary after:w-full;
+  [data-hero-line] {
+    display: block;
+    overflow: hidden;
+  }
+
+  [data-hero-line] > span {
+    display: inline-block;
   }
 }
 
-@layer utilities {
-  .animate-fade-up {
-    animation: fadeUp 0.6s ease-out forwards;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
-
-  .animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
-  }
-
-  .animate-scale-in {
-    animation: scaleIn 0.5s ease-out forwards;
-  }
-
-  .animate-glow-pulse {
-    animation: glowPulse 2s ease-in-out infinite;
-  }
-
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes scaleIn {
-    from {
-      opacity: 0;
-      transform: scale(0.9);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes glowPulse {
-    0%, 100% {
-      box-shadow: 0 0 20px hsl(172 66% 50% / 0.2);
-    }
-    50% {
-      box-shadow: 0 0 40px hsl(172 66% 50% / 0.4);
-    }
-  }
-
-  .stagger-1 { animation-delay: 0.1s; }
-  .stagger-2 { animation-delay: 0.2s; }
-  .stagger-3 { animation-delay: 0.3s; }
-  .stagger-4 { animation-delay: 0.4s; }
-  .stagger-5 { animation-delay: 0.5s; }
 }

@@ -1,89 +1,47 @@
-import { Cloud, Server, Shield, Terminal } from 'lucide-react';
-const highlights = [{
-  icon: Cloud,
-  title: 'Cloud Expert',
-  description: 'Extensive experience with AWS services and cloud architecture'
-}, {
-  icon: Terminal,
-  title: 'Automation',
-  description: 'CI/CD pipelines, Infrastructure as Code, and scripting'
-}, {
-  icon: Server,
-  title: 'Infrastructure',
-  description: 'Linux administration, Docker containers, and system optimization'
-}, {
-  icon: Shield,
-  title: 'Security',
-  description: 'Cloud security best practices and access control management'
-}];
+import { PROFILE, STATS } from '@/content';
+import { Split } from '@/lib/motion';
+
 const AboutSection = () => {
-  return <section id="about" className="py-20 md:py-32 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-light via-background to-background" />
-      
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="section-heading">
-            About <span className="gradient-text">Me</span>
-          </h2>
-          <p className="section-subheading mx-auto">
-            A passionate DevOps engineer dedicated to building reliable cloud infrastructure
-          </p>
+  return (
+    <section id="about" aria-labelledby="about-heading" className="py-20 md:py-28 section-rule">
+      <div className="container mx-auto px-4 md:px-6 space-y-12">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--page-line)] pb-4">
+          <span className="section-kicker">01 / Profile</span>
+          <span className="font-mono text-xs text-muted-foreground">
+            Primary Platform: Amazon Web Services
+          </span>
         </div>
 
-        {/* About Content */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <div className="space-y-6">
-            <p className="text-muted-foreground leading-relaxed">
-              I'm an <span className="text-primary font-semibold">Cloud DevOps</span> with 
-              over 1 year of hands-on experience in cloud infrastructure management. Currently working as a 
-              Cloud Support Engineer at Shellkode, I focus on building and maintaining reliable, scalable, 
-              and secure cloud environments.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              My primary expertise is on <span className="text-foreground font-medium">AWS Cloud</span>, spanning 
-              AWS EKS container orchestration, Linux systems administration, Docker, CI/CD pipelines, and 
-              <span className="text-foreground font-medium"> AWS Quick Automations</span>. I'm passionate about 
-              practical team automation, monitoring, and ensuring high availability for production systems.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              I believe in continuous learning and staying updated with the latest DevOps practices and 
-              cloud technologies. My goal is to help organizations achieve operational excellence through 
-              efficient infrastructure management and automation.
-            </p>
-
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 pt-6">
-              <div className="text-center p-4 glass-card">
-                <div className="text-3xl font-bold gradient-text">1+</div>
-                <div className="text-sm text-muted-foreground mt-1">Years Experience</div>
-              </div>
-              <div className="text-center p-4 glass-card">
-                <div className="text-3xl font-bold gradient-text">10+</div>
-                <div className="text-sm text-muted-foreground mt-1">Projects</div>
-              </div>
-              <div className="text-center p-4 glass-card">
-                <div className="text-3xl font-bold gradient-text">4</div>
-                <div className="text-sm text-muted-foreground mt-1">Certifications</div>
-              </div>
-            </div>
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5">
+            <Split
+              text="Focused on AWS reliability, clean operations, and practical automation."
+              as="h2"
+              className="text-3xl md:text-4xl font-bold leading-[1.08] text-foreground"
+            />
           </div>
 
-          {/* Highlights Grid */}
-          <div className="grid sm:grid-cols-2 gap-4">
-            {highlights.map((item, index) => <div key={item.title} className="glass-card p-6 hover:border-primary/50 transition-all duration-300 group" style={{
-            animationDelay: `${index * 0.1}s`
-          }}>
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <item.icon className="w-6 h-6 text-primary" />
+          <div className="lg:col-span-7 space-y-8" data-reveal="">
+            <p className="text-base md:text-lg text-[var(--fg-2)] leading-relaxed max-w-[60ch]">
+              {PROFILE.statement}
+            </p>
+
+            {/* Hairline Stat Row */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 border border-[var(--page-line)] rounded-lg overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[var(--page-line)] bg-[var(--bg-2)]">
+              {STATS.map((stat) => (
+                <div key={stat.label} className="p-4">
+                  <div className="text-xl md:text-2xl font-bold font-mono tabular-nums text-[var(--page-accent)]">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-1">{stat.label}</div>
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.description}</p>
-              </div>)}
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default AboutSection;

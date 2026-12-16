@@ -1,146 +1,103 @@
-import { 
-  Cloud, 
-  Server, 
-  Container, 
-  GitBranch, 
-  Activity, 
-  Shield, 
-  Database, 
-  FileText,
-  Sparkles
-} from 'lucide-react';
-
-const skillCategories = [
-  {
-    title: 'AWS Services',
-    icon: Cloud,
-    badge: 'Primary Focus',
-    summary: 'Core AWS infrastructure design, operations, and cost-efficient scaling.',
-    skills: ['EC2', 'EKS', 'IAM', 'VPC', 'S3', 'CloudWatch', 'RDS', 'Lambda'],
-    color: 'from-orange-500 to-yellow-500',
-  },
-  {
-    title: 'Container Orchestration',
-    icon: Container,
-    badge: 'AWS EKS',
-    summary: 'Managed Kubernetes on AWS EKS alongside Docker container workflows.',
-    skills: [
-      'AWS EKS',
-      'Cluster Upgradation',
-      'EKS Troubleshooting',
-      'EKS Provisioning',
-      'Docker',
-      'Docker Compose',
-      'Image Management',
-    ],
-    color: 'from-blue-500 to-blue-400',
-  },
-  {
-    title: 'AI Automation',
-    icon: Sparkles,
-    badge: 'AWS Quick Automations',
-    summary: 'AWS Quick Automations built to benefit teams with practical, convenient use cases.',
-    skills: [
-      'AWS Quick Automations',
-      'AI-Assisted Workflows',
-      'Team Productivity Tools',
-      'Self-Service Ops',
-      'Convenient Use Cases',
-    ],
-    color: 'from-cyan-500 to-teal-400',
-  },
-  {
-    title: 'Linux Administration',
-    icon: Server,
-    summary: 'Server setup, OS hardening, and performance tuning across enterprise Linux.',
-    skills: ['Ubuntu', 'RHEL', 'CentOS', 'Shell Scripting', 'System Tuning'],
-    color: 'from-primary to-cyan-glow',
-  },
-  {
-    title: 'CI/CD Pipelines',
-    icon: GitBranch,
-    summary: 'Automated build, test, and deployment workflows for faster releases.',
-    skills: ['GitHub Actions', 'Jenkins', 'GitLab CI', 'Automated Deployments'],
-    color: 'from-purple-500 to-pink-500',
-  },
-  {
-    title: 'Monitoring & Logging',
-    icon: Activity,
-    summary: 'Proactive observability, metrics dashboards, and alerting for uptime.',
-    skills: ['CloudWatch', 'Prometheus', 'Grafana', 'Log Analysis', 'Alerting'],
-    color: 'from-green-500 to-emerald-500',
-  },
-  {
-    title: 'Security',
-    icon: Shield,
-    summary: 'Least-privilege access control, network isolation, and data encryption.',
-    skills: ['IAM Policies', 'Security Groups', 'Encryption', 'Access Control'],
-    color: 'from-red-500 to-orange-500',
-  },
-  {
-    title: 'Backup & Recovery',
-    icon: Database,
-    summary: 'Snapshot automation, replication, and resilient disaster recovery plans.',
-    skills: ['Snapshots', 'Disaster Recovery', 'Data Backup', 'Replication'],
-    color: 'from-indigo-500 to-purple-500',
-  },
-  {
-    title: 'Documentation',
-    icon: FileText,
-    summary: 'Clear operational runbooks and SOPs that keep engineering teams aligned.',
-    skills: ['Runbooks', 'SOPs', 'Technical Docs', 'Knowledge Base'],
-    color: 'from-teal-500 to-cyan-500',
-  },
-];
+import { useState } from 'react';
+import {
+  CAPABILITIES,
+  CAPABILITY_FILTERS,
+  type CapabilityGroup,
+} from '@/content';
+import { Split } from '@/lib/motion';
 
 const SkillsSection = () => {
+  const [activeFilter, setActiveFilter] = useState<CapabilityGroup>('all');
+
+  const visibleCategories =
+    activeFilter === 'all'
+      ? CAPABILITIES
+      : CAPABILITIES.filter((item) => item.group === activeFilter);
+
   return (
-    <section id="skills" className="py-20 md:py-32 relative">
-      <div className="container mx-auto px-4 md:px-6">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="section-heading">
-            Technical <span className="gradient-text">Skills</span>
-          </h2>
-          <p className="section-subheading mx-auto">
-            Specialized in AWS Cloud infrastructure, container orchestration, and practical team automation
-          </p>
+    <section id="skills" aria-labelledby="skills-heading" className="py-20 md:py-28 section-rule">
+      <div className="container mx-auto px-4 md:px-6 space-y-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--page-line)] pb-4">
+          <span className="section-kicker">03 / Capabilities</span>
+          <span className="font-mono text-xs text-muted-foreground">
+            Filterable Stack Index
+          </span>
         </div>
 
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, index) => (
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <Split
+            text="Tools & cloud capabilities I work with."
+            as="h2"
+            className="text-3xl md:text-4xl font-bold leading-[1.08] text-foreground max-w-xl"
+          />
+
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter capabilities by domain"
+          >
+            {CAPABILITY_FILTERS.map((filter) => {
+              const pressed = activeFilter === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  aria-pressed={pressed}
+                  onClick={() => setActiveFilter(filter.id)}
+                  className={`px-3 py-1.5 rounded text-xs font-mono border transition-colors ${
+                    pressed
+                      ? 'bg-[var(--page-accent)] text-[#0b0f14] border-[var(--page-accent)] font-semibold'
+                      : 'bg-[var(--bg-2)] text-[var(--fg-2)] border-[var(--page-line)] hover:border-[var(--page-accent)] hover:text-foreground'
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Dense Hairline Matrix */}
+        <div
+          className="border-t border-[var(--page-line)] divide-y divide-[var(--page-line)]"
+          data-reveal=""
+        >
+          {visibleCategories.map((category) => (
             <div
-              key={category.title}
-              className={`glass-card p-6 hover:translate-y-[-4px] hover:border-primary/50 transition-all duration-300 group ${
-                category.badge ? 'border-primary/30' : ''
-              }`}
-              style={{ animationDelay: `${index * 0.08}s` }}
+              key={category.id}
+              className="py-6 grid md:grid-cols-12 gap-4 md:gap-6 items-start"
             >
-              {/* Icon Header */}
-              <div className="flex items-start justify-between gap-3 mb-4">
-                <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${category.color} flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                  <category.icon className="w-6 h-6 text-white" />
+              <div className="md:col-span-4 space-y-1.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-xs text-[var(--page-accent)] tabular-nums">
+                    {category.index}
+                  </span>
+                  <h3 className="text-lg font-semibold text-foreground">{category.title}</h3>
                 </div>
                 {category.badge && (
-                  <span className="px-2.5 py-1 text-xs font-medium bg-primary/15 text-primary rounded-full">
+                  <span className="inline-block px-2 py-0.5 rounded bg-[var(--bg-2)] border border-[var(--page-line)] font-mono text-xs text-[var(--accent-2)]">
                     {category.badge}
                   </span>
                 )}
               </div>
-              
-              {/* Title & Summary */}
-              <h3 className="text-lg font-semibold text-foreground mb-2">{category.title}</h3>
-              <p className="text-xs text-muted-foreground mb-4 leading-relaxed">{category.summary}</p>
-              
-              {/* Skills Tags */}
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <span key={skill} className="skill-badge text-xs">
+
+              <p className="md:col-span-4 text-sm text-[var(--fg-2)] leading-relaxed">
+                {category.summary}
+              </p>
+
+              <ul
+                role="list"
+                className="md:col-span-4 flex flex-wrap gap-2"
+              >
+                {category.items.map((skill) => (
+                  <li
+                    key={skill}
+                    className="px-2.5 py-1 rounded bg-[var(--bg-2)] border border-[var(--page-line)] font-mono text-xs text-foreground"
+                  >
                     {skill}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

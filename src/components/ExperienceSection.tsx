@@ -1,77 +1,81 @@
-import { Briefcase, MapPin, Calendar } from 'lucide-react';
-const experiences = [{
-  title: 'Cloud Support Engineer',
-  company: 'Shellkode',
-  location: 'Coimbatore, India',
-  period: 'Jan 2024 – Present',
-  description: ['Managed AWS cloud infrastructure to ensure high availability and optimal performance for production environments', 'Supported EC2 instances, IAM roles, VPC networking, and CloudWatch monitoring setup and maintenance', 'Implemented Docker-based container deployments for improved application portability and scalability', 'Assisted with CI/CD pipeline operations and automation to streamline deployment processes', 'Performed Linux server administration, troubleshooting, and performance optimization', 'Maintained comprehensive runbooks, SOPs, and technical documentation for team knowledge sharing'],
-  current: true
-}];
+import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { EXPERIENCE } from '@/content';
+import { Split } from '@/lib/motion';
+
 const ExperienceSection = () => {
-  return <section id="experience" className="py-20 md:py-32 relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-navy-light to-background" />
-      
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="section-heading">
-            Work <span className="gradient-text">Experience</span>
-          </h2>
-          <p className="section-subheading mx-auto">
-            My professional journey in cloud infrastructure and DevOps
-          </p>
+  return (
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="py-20 md:py-28 section-rule blueprint-grid"
+    >
+      <div className="container mx-auto px-4 md:px-6 space-y-12">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--page-line)] pb-4">
+          <span className="section-kicker">04 / Experience</span>
+          <span className="font-mono text-xs text-muted-foreground">
+            Production Cloud Support &amp; DevOps
+          </span>
         </div>
 
-        {/* Timeline */}
-        <div className="max-w-4xl mx-auto">
-          {experiences.map((exp, index) => <div key={index} className="relative">
-              {/* Timeline line */}
-              <div className="absolute left-0 md:left-1/2 w-0.5 h-full bg-border transform md:-translate-x-1/2" />
-              
-              {/* Experience Card */}
-              <div className={`relative flex flex-col md:flex-row gap-8 pb-12 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-                {/* Timeline dot */}
-                
-                
-                {/* Card */}
-                <div className={`ml-8 md:ml-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
-                  <div className="glass-card p-6 md:p-8 hover:border-primary/50 transition-all duration-300">
-                    {/* Header */}
-                    <div className="flex items-start justify-between mb-4">
-                      <div>
-                        <h3 className="text-xl font-semibold text-foreground">{exp.title}</h3>
-                        <p className="text-primary font-medium">{exp.company}</p>
-                      </div>
-                      {exp.current && <span className="px-3 py-1 text-xs font-medium bg-primary/20 text-primary rounded-full">
-                          Current
-                        </span>}
-                    </div>
+        <Split
+          text="Production work history."
+          as="h2"
+          className="text-3xl md:text-4xl font-bold leading-[1.08] text-foreground"
+        />
 
-                    {/* Meta */}
-                    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-4">
-                      <span className="flex items-center gap-1">
-                        <MapPin size={14} />
-                        {exp.location}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Calendar size={14} />
-                        {exp.period}
-                      </span>
-                    </div>
+        <div className="space-y-6" data-reveal="">
+          {EXPERIENCE.map((exp) => (
+            <article
+              key={`${exp.company}-${exp.period}`}
+              className="blueprint-panel p-6 md:p-8 grid lg:grid-cols-12 gap-8"
+            >
+              <div className="lg:col-span-4 space-y-3 border-b lg:border-b-0 lg:border-r border-[var(--page-line)] pb-5 lg:pb-0 lg:pr-6">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--page-accent)] uppercase">
+                    <Briefcase className="w-3.5 h-3.5" />
+                    {exp.company}
+                  </span>
+                  {exp.current && (
+                    <span className="px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 font-mono text-xs text-emerald-300">
+                      Current
+                    </span>
+                  )}
+                </div>
 
-                    {/* Responsibilities */}
-                    <ul className="space-y-2">
-                      {exp.description.map((item, i) => <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                          <span className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
-                          {item}
-                        </li>)}
-                    </ul>
+                <h3 className="text-2xl font-bold text-foreground">{exp.title}</h3>
+
+                <div className="space-y-1.5 text-xs font-mono text-muted-foreground pt-1">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-3.5 h-3.5 text-[var(--page-accent)]" />
+                    <span className="tabular-nums">{exp.period}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <MapPin className="w-3.5 h-3.5 text-[var(--page-accent)]" />
+                    <span>{exp.location}</span>
                   </div>
                 </div>
               </div>
-            </div>)}
+
+              <ul role="list" className="lg:col-span-8 space-y-3">
+                {exp.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm md:text-base text-[var(--fg-2)] leading-relaxed"
+                  >
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-[var(--page-accent)] mt-2.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default ExperienceSection;
