@@ -15,6 +15,8 @@ const educationList: EducationItem[] = [
     field: 'Computer Science',
     institution: 'RVS College of Engineering and Technology',
     location: 'Coimbatore',
+    year: '2026',
+    gpa: '8.18',
   },
   {
     degree: 'Bachelor of Computer Applications (BCA)',
