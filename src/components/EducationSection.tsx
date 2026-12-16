@@ -1,13 +1,30 @@
 import { GraduationCap, Award, Calendar, ExternalLink } from 'lucide-react';
 
-const education = {
-  degree: 'Bachelor of Computer Applications (BCA)',
-  field: 'Computer Science',
-  institution: 'Hindusthan College of Arts and Science',
-  location: 'Coimbatore',
-  year: '2024',
-  gpa: '7.5',
-};
+interface EducationItem {
+  degree: string;
+  field: string;
+  institution: string;
+  location: string;
+  year?: string;
+  gpa?: string;
+}
+
+const educationList: EducationItem[] = [
+  {
+    degree: 'Master of Computer Applications (MCA)',
+    field: 'Computer Science',
+    institution: 'RVS College of Engineering and Technology',
+    location: 'Coimbatore',
+  },
+  {
+    degree: 'Bachelor of Computer Applications (BCA)',
+    field: 'Computer Science',
+    institution: 'Hindusthan College of Arts and Science',
+    location: 'Coimbatore',
+    year: '2024',
+    gpa: '7.5',
+  },
+];
 
 const certifications = [
   {
@@ -52,33 +69,48 @@ const EducationSection = () => {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Education Card */}
-          <div className="glass-card p-8 hover:border-primary/50 transition-all duration-300">
-            <div className="flex items-center gap-4 mb-6">
+          {/* Education */}
+          <div className="space-y-6">
+            <div className="flex items-center gap-4 mb-2">
               <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center">
                 <GraduationCap className="w-7 h-7 text-primary" />
               </div>
               <h3 className="text-2xl font-semibold text-foreground">Education</h3>
             </div>
 
-            <div className="space-y-4">
-              <div>
-                <h4 className="text-xl font-semibold text-foreground">{education.degree}</h4>
-                <p className="text-primary font-medium">{education.field}</p>
+            {educationList.map((edu) => (
+              <div
+                key={edu.degree}
+                className="glass-card p-6 hover:border-primary/50 transition-all duration-300"
+              >
+                <div className="space-y-3">
+                  <div>
+                    <h4 className="text-xl font-semibold text-foreground">{edu.degree}</h4>
+                    <p className="text-primary font-medium">{edu.field}</p>
+                  </div>
+
+                  <p className="text-muted-foreground">
+                    {edu.institution}, {edu.location}
+                  </p>
+
+                  {(edu.year || edu.gpa) && (
+                    <div className="flex flex-wrap gap-4 text-sm pt-1">
+                      {edu.year && (
+                        <span className="flex items-center gap-2 text-muted-foreground">
+                          <Calendar size={14} />
+                          Graduated: {edu.year}
+                        </span>
+                      )}
+                      {edu.gpa && (
+                        <span className="px-3 py-1 bg-primary/20 text-primary rounded-full font-medium">
+                          GPA: {edu.gpa}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
-              
-              <p className="text-muted-foreground">{education.institution}, {education.location}</p>
-              
-              <div className="flex flex-wrap gap-4 text-sm">
-                <span className="flex items-center gap-2 text-muted-foreground">
-                  <Calendar size={14} />
-                  Graduated: {education.year}
-                </span>
-                <span className="px-3 py-1 bg-primary/20 text-primary rounded-full font-medium">
-                  GPA: {education.gpa}
-                </span>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* Certifications */}
