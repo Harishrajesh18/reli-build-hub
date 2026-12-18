@@ -42,9 +42,10 @@ const AboutSection = () => {
               and secure cloud environments.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              My expertise spans across <span className="text-foreground font-medium">AWS cloud services</span>, 
-              Linux systems administration, Docker containerization, and CI/CD pipeline implementation. 
-              I'm passionate about automation, monitoring, and ensuring high availability for production systems.
+              My primary expertise is on <span className="text-foreground font-medium">AWS Cloud</span>, spanning 
+              AWS EKS container orchestration, Linux systems administration, Docker, CI/CD pipelines, and 
+              <span className="text-foreground font-medium"> AWS Quick Automations</span>. I'm passionate about 
+              practical team automation, monitoring, and ensuring high availability for production systems.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               I believe in continuous learning and staying updated with the latest DevOps practices and 
@@ -63,7 +64,7 @@ const AboutSection = () => {
                 <div className="text-sm text-muted-foreground mt-1">Projects</div>
               </div>
               <div className="text-center p-4 glass-card">
-                <div className="text-3xl font-bold gradient-text">2</div>
+                <div className="text-3xl font-bold gradient-text">4</div>
                 <div className="text-sm text-muted-foreground mt-1">Certifications</div>
               </div>
             </div>
